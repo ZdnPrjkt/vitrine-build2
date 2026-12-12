@@ -45,11 +45,13 @@ jobs:
           path: theos
           submodules: recursive
 
+      
       - name: Install tools
         run: |
           brew install make dpkg ldid
           python3 -m pip install --break-system-packages git+https://github.com/asdfzxcvbn/pyzule-rw.git
-          python3 -m pip install --break-system-packages gdown
+          python3 -m pip install --break-system-packages --upgrade gdown
+          gdown --version
 
       - name: Download IPA
         env:
