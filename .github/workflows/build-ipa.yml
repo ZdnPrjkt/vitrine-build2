@@ -54,13 +54,17 @@ jobs:
           gdown --version
 
       
+      
       - name: Download IPA
+        env:
+          IPA_URL: ${{ inputs.ipa_url }}
         run: |
           mkdir -p ipa
-          python3 -m pip install --upgrade gdown
-          gdown "https://drive.google.com/uc?id=1P5khyvbG8TjJaFSfsc_Vcu4EL5Tr0zhW" -O ipa/spotify.ipa
-          test -s ipa/spotify.ipa
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --upgrade gdown
+          .venv/bin/gdown "$IPA_URL" -O ipa/spotify.ipa
           file ipa/spotify.ipa
+          unzip -t ipa/spotify.ipa
 
 
       - name: Build Vitrine
